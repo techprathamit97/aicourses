@@ -1,6 +1,6 @@
-# [Project name]
+# aicourse.cloud
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+Practical career acceleration for AI, data, automation, and cloud.
 
 ## Run & Operate
 
@@ -10,6 +10,7 @@ _Replace the heading above with the project's name, and this line with one sente
 - `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
 - `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
 - Required env: `DATABASE_URL` — Postgres connection string
+- Blog env: `VITE_SANITY_PROJECT_ID`, `VITE_SANITY_DATASET`, `VITE_SANITY_API_VERSION` (optional), and `VITE_SANITY_USE_CDN` (optional)
 
 ## Stack
 
@@ -22,23 +23,28 @@ _Replace the heading above with the project's name, and this line with one sente
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `artifacts/skillforge-training/src/App.tsx` — routes, shared shell, page content, SEO metadata, course filters, and contact flow
+- `artifacts/skillforge-training/src/lib/sanity.ts` — Sanity REST/GROQ integration, fallback articles, and Portable Text handling
+- `artifacts/skillforge-training/src/index.css` — aicourse.cloud visual system and responsive layout
+- `artifacts/skillforge-training/public/robots.txt` and `sitemap.xml` — crawl directives for search engines
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- The blog uses Sanity's public read API from the browser, so no private token is required or exposed.
+- The local editorial fallback keeps the blog usable before Sanity credentials and documents are available.
+- The site remains a frontend-only marketing experience; contact capture is intentionally a local success flow until a delivery provider is selected.
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+aicourse.cloud helps people build practical capability in AI, automation, data, and cloud through short courses, learning paths, field notes, and a conversation-first contact flow.
 
 ## User preferences
 
-_Populate as you build — explicit user instructions worth remembering across sessions._
+- Brand name: aicourse.cloud
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
+- Vite defaults to port 5173 and `/` when run outside the managed workflow, so `npm start`/`pnpm start` can launch the site locally.
 
 ## Pointers
 
