@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "SkillForge Training"
+description = "A polished SAP and Workday career training website inspired by the provided reference, with course discovery, lead capture, and a Sanity-powered blog."
+version = "1.0.0"
+id = "artifacts/skillforge-training"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22889
+
+[services.development]
+run = "pnpm --filter @workspace/skillforge-training run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/skillforge-training", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/skillforge-training/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22889"
+BASE_PATH = "/"
