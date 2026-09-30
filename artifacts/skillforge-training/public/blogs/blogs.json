@@ -1,0 +1,62 @@
+[
+  {
+    "id": "1",
+    "slug": "getting-started-with-generative-ai",
+    "title": "Getting Started with Generative AI in 2025",
+    "excerpt": "A practical guide to understanding and using generative AI tools for real work — from ChatGPT to Claude and beyond.",
+    "category": "Generative AI",
+    "author": "AI Academy",
+    "publishedAt": "2025-01-15",
+    "readTime": "7 min read",
+    "coverImage": "",
+    "tags": ["Generative AI", "ChatGPT", "Beginners"],
+    "sections": [
+      {
+        "type": "text",
+        "content": "<p>Generative AI is no longer a future technology — it is the tool that separates productive professionals from the rest. In 2025, knowing how to use these tools effectively is as fundamental as knowing how to use a search engine.</p><p>This guide will walk you through the most important generative AI tools available today, how to get started with each, and what kind of work each is best suited for.</p>"
+      },
+      {
+        "type": "heading",
+        "content": "What is Generative AI?"
+      },
+      {
+        "type": "text",
+        "content": "<p>Generative AI refers to AI systems that can create new content — text, images, code, audio, and video — based on patterns learned from large amounts of training data. The most widely used generative AI systems today are large language models (LLMs) like GPT-4, Claude, and Gemini.</p><p>Unlike traditional software that follows explicit rules, generative AI systems predict the most likely useful output given your input. This makes them incredibly flexible — but also means the quality of your output depends heavily on the quality of your input (your prompt).</p>"
+      },
+      {
+        "type": "heading",
+        "content": "The Three Tools You Need to Know"
+      },
+      {
+        "type": "text",
+        "content": "<p><strong>ChatGPT (OpenAI)</strong> is the most widely used LLM and the best general-purpose tool for writing, research, coding, and analysis. Its custom GPTs feature lets you build specialised AI assistants for specific workflows.</p><p><strong>Claude (Anthropic)</strong> excels at long-document analysis, nuanced writing, and tasks that require careful reasoning. It handles very long context windows — useful for analysing full reports or codebases.</p><p><strong>Gemini (Google)</strong> integrates deeply with Google Workspace and is excellent for research tasks, combining web search with AI reasoning in real time.</p>"
+      }
+    ]
+  },
+  {
+    "id": "2",
+    "slug": "prompt-engineering-fundamentals",
+    "title": "Prompt Engineering: The Skill That Multiplies Everything Else",
+    "excerpt": "Learn the core frameworks that separate average prompts from prompts that produce reliable, high-quality outputs every time.",
+    "category": "AI Skills",
+    "author": "AI Academy",
+    "publishedAt": "2025-02-03",
+    "readTime": "9 min read",
+    "coverImage": "",
+    "tags": ["Prompt Engineering", "AI Skills", "Productivity"],
+    "sections": [
+      {
+        "type": "text",
+        "content": "<p>Prompt engineering is the practice of designing inputs to AI systems that reliably produce the outputs you need. It is not about finding magic words — it is about understanding how LLMs process information and structuring your requests accordingly.</p><p>Professionals who master prompt engineering consistently get 3–5x more value from the same AI tools as those who don't. It is one of the highest-ROI skills you can develop in 2025.</p>"
+      },
+      {
+        "type": "heading",
+        "content": "The Four Elements of a Good Prompt"
+      },
+      {
+        "type": "text",
+        "content": "<p>Every effective prompt contains four elements: <strong>Role</strong> (who the AI should act as), <strong>Context</strong> (the background information), <strong>Task</strong> (the specific thing you want done), and <strong>Format</strong> (how the output should be structured).</p><p>Most poor prompts fail because they skip context or leave the format undefined. The AI has to guess — and it often guesses wrong.</p>"
+      }
+    ]
+  }
+]

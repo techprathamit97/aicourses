@@ -1,0 +1,13 @@
+[build]
+  base    = "artifacts/skillforge-training"
+  command = "npm run build"
+  publish = "artifacts/skillforge-training/dist/public"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# SPA routing — serve index.html for all routes
+[[redirects]]
+  from   = "/*"
+  to     = "/index.html"
+  status = 200
