@@ -73,6 +73,7 @@ onlyBuiltDependencies:
   - '@swc/core'
   - esbuild
   - msw
+  - puppeteer
   - unrs-resolver
 
 overrides:
@@ -160,3 +161,4 @@ overrides:
 
 allowBuilds:
   esbuild: true
+  puppeteer: true
