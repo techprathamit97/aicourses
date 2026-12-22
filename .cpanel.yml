@@ -1,0 +1,4 @@
+---
+deployment:
+  tasks:
+    - /bin/cp -a artifacts/skillforge-training/. /home1/techpeph/aicourses.cloud/
