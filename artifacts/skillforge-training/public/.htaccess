@@ -1,5 +1,11 @@
-Options -MultiViews
-RewriteEngine On
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^ index.html [QSA,L]
+# ════════════════════════════════════════════════════════════════════
+#  /public/ — static assets only (images, JSON, etc.)
+#  No rewrite rules needed here; handled by root .htaccess
+# ════════════════════════════════════════════════════════════════════
+
+Options -MultiViews -Indexes
+
+# Deny directory listing
+<IfModule mod_autoindex.c>
+  IndexIgnore *
+</IfModule>

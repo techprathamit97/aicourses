@@ -2,8 +2,13 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://aicourse.cloud/</loc></url>
   <url><loc>https://aicourse.cloud/about</loc></url>
-  <url><loc>https://aicourse.cloud/courses/ai</loc></url>
-  <url><loc>https://aicourse.cloud/courses/data</loc></url>
+  <url><loc>https://aicourse.cloud/agentic-ai-course/</loc></url>
+  <url><loc>https://aicourse.cloud/ai-courses/</loc></url>
+  <url><loc>https://aicourse.cloud/ai-training/</loc></url>
+  <url><loc>https://aicourse.cloud/generative-ai/</loc></url>
+  <url><loc>https://aicourse.cloud/data-science/</loc></url>
+  <url><loc>https://aicourse.cloud/data-analytics/</loc></url>
+  <url><loc>https://aicourse.cloud/courses</loc></url>
   <url><loc>https://aicourse.cloud/blog</loc></url>
   <url><loc>https://aicourse.cloud/contact</loc></url>
 </urlset>

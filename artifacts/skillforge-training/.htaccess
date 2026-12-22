@@ -1,0 +1,155 @@
+# ════════════════════════════════════════════════════════════════════
+#  AI Courses Academy — Apache .htaccess
+#  Place this file at the web root (public_html / httpdocs)
+# ════════════════════════════════════════════════════════════════════
+
+Options -MultiViews -Indexes
+DirectoryIndex index.html
+
+# ── Rewrite engine ───────────────────────────────────────────────────
+RewriteEngine On
+
+# ── 1. Force HTTPS ───────────────────────────────────────────────────
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+# ── 2. Canonical domain: non-www → www ──────────────────────────────
+#  Google chose www.aicourses.cloud as canonical, so we enforce www.
+RewriteCond %{HTTP_HOST} !^www\. [NC]
+RewriteRule ^ https://www.%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+# ── 3. Remove trailing slash from non-directory URLs ─────────────────
+#  (keeps /contact/ and /contact both working; Apache serves index.html
+#   from the directory for URLs that already match a folder — no rule needed)
+
+# ── 4. Blog article routes ───────────────────────────────────────────
+#  /blog/<slug>/  →  /blog/index.html  (JS loads the post dynamically)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^blog/[^/]+/?$ /blog/index.html [L]
+
+# ── 5. Catch-all: any other clean URL that isn't a real file/dir ──────
+#  Known routes all have their own /path/index.html directory, so Apache
+#  resolves those directly via DirectoryIndex.
+#  Unknown URLs (e.g. /course/python-for-ai) get 404.html with a 404 status.
+#  JS on 404.html has no pre-rendered content so it correctly shows "Not here."
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ /404.html [L]
+
+# ── Custom 404 ───────────────────────────────────────────────────────
+ErrorDocument 404 /404.html
+
+# ════════════════════════════════════════════════════════════════════
+#  Security headers
+# ════════════════════════════════════════════════════════════════════
+<IfModule mod_headers.c>
+  # Prevent clickjacking
+  Header always set X-Frame-Options "SAMEORIGIN"
+
+  # Stop MIME-type sniffing
+  Header always set X-Content-Type-Options "nosniff"
+
+  # Basic XSS protection for older browsers
+  Header always set X-XSS-Protection "1; mode=block"
+
+  # Referrer policy — sends origin only on cross-site requests
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
+  # Permissions policy — disable features the site doesn't use
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+
+  # Block admin pages from being indexed (belt-and-suspenders; meta robots is in HTML too)
+  <FilesMatch "^(admin)">
+    Header always set X-Robots-Tag "noindex, nofollow"
+  </FilesMatch>
+</IfModule>
+
+# ════════════════════════════════════════════════════════════════════
+#  Compression (gzip / brotli)
+# ════════════════════════════════════════════════════════════════════
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE \
+    text/html \
+    text/css \
+    text/plain \
+    text/xml \
+    text/javascript \
+    application/javascript \
+    application/x-javascript \
+    application/json \
+    application/xml \
+    application/rss+xml \
+    image/svg+xml \
+    font/ttf \
+    font/otf \
+    font/woff \
+    font/woff2 \
+    application/font-woff \
+    application/font-woff2
+</IfModule>
+
+# ════════════════════════════════════════════════════════════════════
+#  Browser caching
+# ════════════════════════════════════════════════════════════════════
+<IfModule mod_expires.c>
+  ExpiresActive On
+
+  # Default: revalidate after 1 hour
+  ExpiresDefault "access plus 1 hour"
+
+  # HTML pages — short cache so updates are picked up quickly
+  <FilesMatch "\.(html|htm)$">
+    ExpiresDefault "access plus 10 minutes"
+    Header set Cache-Control "public, max-age=600, must-revalidate"
+  </FilesMatch>
+
+  # JSON data files (blogs.json) — always revalidate
+  #  Using no-cache here means the browser revalidates every request,
+  #  so published blog changes show immediately without a hard refresh.
+  <FilesMatch "\.json$">
+    ExpiresDefault "access plus 0 seconds"
+    Header set Cache-Control "public, no-cache, must-revalidate"
+  </FilesMatch>
+
+  # CSS and JS — 1 week. NOT immutable because filenames don't have hashes.
+  #  Bump this to 1 year only after adding content-hash filenames.
+  <FilesMatch "\.(css|js)$">
+    ExpiresDefault "access plus 1 week"
+    Header set Cache-Control "public, max-age=604800, must-revalidate"
+  </FilesMatch>
+
+  # Images — 1 year (images are rarely swapped; use a new filename to bust)
+  <FilesMatch "\.(png|jpe?g|gif|webp|svg|ico|avif)$">
+    ExpiresDefault "access plus 1 year"
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+
+  # Fonts — 1 year
+  <FilesMatch "\.(woff2?|ttf|otf|eot)$">
+    ExpiresDefault "access plus 1 year"
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>
+
+# ════════════════════════════════════════════════════════════════════
+#  MIME types (ensure correct Content-Type headers)
+# ════════════════════════════════════════════════════════════════════
+<IfModule mod_mime.c>
+  AddType application/javascript          .js .mjs
+  AddType text/css                        .css
+  AddType application/json               .json
+  AddType image/webp                     .webp
+  AddType image/avif                     .avif
+  AddType image/svg+xml                  .svg
+  AddType font/woff                      .woff
+  AddType font/woff2                     .woff2
+</IfModule>
+
+# ════════════════════════════════════════════════════════════════════
+#  ETags — disable file-based ETags (inode numbers differ across servers)
+# ════════════════════════════════════════════════════════════════════
+<IfModule mod_headers.c>
+  Header unset ETag
+</IfModule>
+FileETag None

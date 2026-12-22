@@ -1,0 +1,30 @@
+# Ai Courses Academy
+
+> Ai Courses Academy is an online learning platform focused on AI education and learning paths, including AI Courses, AI Training, Generative AI, Agentic AI, Data Science, and Data Analytics.
+
+## Main Pages
+
+- [Ai Courses Academy](https://aicourses.cloud/): Explore AI learning paths and course options offered by Ai Courses Academy.
+- [About Ai Courses Academy](https://aicourses.cloud/about): Learn about the academy and its focus on AI education and practical skill development.
+- [Contact Ai Courses Academy](https://aicourses.cloud/contact): Contact the academy for questions about AI courses, learning paths, and enrolment enquiries.
+
+## Blog
+
+- [AI Blog - Ai Courses Academy](https://aicourses.cloud/blog): Explore educational articles, AI learning guides, skill-building tips, and career insights related to AI Courses, Generative AI, Agentic AI, Data Science, and Data Analytics.
+
+## Courses and Learning Paths
+
+- [AI Courses](https://aicourses.cloud/ai-courses/): Explore AI learning options and identify a suitable starting point based on your interests and learning goals.
+- [AI Training](https://aicourses.cloud/ai-training/): Explore AI fundamentals, applications, and practical learning opportunities.
+- [Generative AI](https://aicourses.cloud/generative-ai/): Explore Generative AI concepts, tools, and application-focused learning.
+- [Agentic AI Course](https://aicourses.cloud/agentic-ai-course/): Explore Agentic AI concepts, AI agents, and agent-based systems.
+- [Data Science](https://aicourses.cloud/data-science/): Explore data science learning, including statistics, data analysis, and predictive modelling.
+- [Data Analytics](https://aicourses.cloud/data-analytics/): Explore data analytics, data visualization, reporting, and insight generation.
+
+## Content Guidance
+
+- Use the relevant course page as the primary source for course-specific details.
+- Use the blog page and its articles for educational guidance and learning-related insights.
+- Do not assume course fees, duration, certifications, placement support, prerequisites, or career outcomes unless the relevant page explicitly confirms them.
+- Refer to the About page for academy-related information and the Contact page for enquiries.
+- Use the URLs listed in this file as the primary references for the corresponding pages.
