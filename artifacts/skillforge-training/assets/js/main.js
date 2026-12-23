@@ -212,7 +212,7 @@ function footer() {
           </a>
           <a class="footer-contact-item" href="tel:+919218989199" aria-label="Call us">
             <span class="footer-contact-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.5 3h3l1.5 5-2 1.5a12 12 0 0 0 5 5l1.5-2 5 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
-            <span>+91 83830 58741</span>
+            <span>+91 92189 89199</span>
           </a>
         </div>
       </div>
@@ -487,14 +487,14 @@ function contactPage() {
       <div class="contact-live" data-reveal style="--reveal-delay:220ms"><span class="contact-live-dot"></span> We read and reply to every enquiry</div>
     </div></section>
     <section class="contact-methods"><div class="container contact-cards">
-      <article class="contact-card" data-reveal data-spot><div class="contact-card-ico">${ico.phone}</div><small>Call us</small><strong>+91 83830 58741</strong><p>Speak to a mentor about courses, prerequisites, and learning paths.</p><div class="contact-card-actions"><a class="button button-primary button-small" href="tel:+919218989199">Call now</a><button class="copy-btn" type="button" data-copy="+919218989199">${copyIco}<span>Copy</span></button></div></article>
+      <article class="contact-card" data-reveal data-spot><div class="contact-card-ico">${ico.phone}</div><small>Call us</small><strong>+91 92189 89199</strong><p>Speak to a mentor about courses, prerequisites, and learning paths.</p><div class="contact-card-actions"><a class="button button-primary button-small" href="tel:+919218989199">Call now</a><button class="copy-btn" type="button" data-copy="+919218989199">${copyIco}<span>Copy</span></button></div></article>
       <article class="contact-card contact-card-wa" data-reveal data-spot style="--reveal-delay:90ms"><div class="contact-card-ico">${ico.wa}</div><small>WhatsApp</small><strong>Chat on WhatsApp</strong><p>Send a quick message and share what you would like to learn.</p><div class="contact-card-actions"><a class="button button-primary button-small" href="https://wa.me/919218989199" target="_blank" rel="noopener noreferrer">Open chat</a><button class="copy-btn" type="button" data-copy="+919218989199">${copyIco}<span>Copy</span></button></div></article>
       <article class="contact-card" data-reveal data-spot style="--reveal-delay:180ms"><div class="contact-card-ico">${ico.mail}</div><small>Email</small><strong>aicourses.25@gmail.com</strong><p>Prefer writing? Email us and we will get back with guidance.</p><div class="contact-card-actions"><a class="button button-primary button-small" href="mailto:aicourses.25@gmail.com">Send email</a><button class="copy-btn" type="button" data-copy="aicourses.25@gmail.com">${copyIco}<span>Copy</span></button></div></article>
     </div></section>
     <section class="section contact-main"><div class="container contact-layout">
       <aside class="contact-side" data-reveal><div class="eyebrow">Free mentor consultation</div><h2>Tell us what you want to learn.</h2><p>Share your background and goals, and we will suggest a suitable learning path from across our AI and data areas.</p>
         <ul class="contact-facts">
-          <li><span>${ico.phone}</span><div><small>Phone</small><a href="tel:+919218989199">+91 83830 58741</a></div></li>
+          <li><span>${ico.phone}</span><div><small>Phone</small><a href="tel:+919218989199">+91 92189 89199</a></div></li>
           <li><span>${ico.mail}</span><div><small>Email</small><a href="mailto:aicourses.25@gmail.com">aicourses.25@gmail.com</a></div></li>
           <li><span>${ico.clock}</span><div><small>Response</small><span>We reply to every enquiry, usually within a day.</span></div></li>
         </ul>
@@ -581,11 +581,11 @@ function setupCopyButtons() {
 
 /* ─────────────────────────────────────────────────────────────────────
    EmailJS credentials
-   Public Key → emailjs.com → Account → General → Public Key
+   Service ID and Template ID from emailjs.com dashboard.
+   Public Key is initialised in contact/index.html <head> via emailjs.init()
    ──────────────────────────────────────────────────────────────────── */
 const EMAILJS_SERVICE_ID  = 'service_cgqa90l';
 const EMAILJS_TEMPLATE_ID = 'template_xt1ueuc';
-const EMAILJS_PUBLIC_KEY  = 'CQsZBUflJsvnFCIo5';
 
 function setupContactPage() {
   const form = document.getElementById('contact-form');
@@ -646,8 +646,13 @@ function setupContactPage() {
     if (emailSent) {
       showFormSuccess(form, btn);
     } else {
-      btn.textContent = 'Send enquiry';
-      btn.insertAdjacentHTML('beforeend', '<svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 7h8M8 4l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+      // Reset button to original state
+      btn.innerHTML = 'Send enquiry <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 7h8M8 4l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      // Show a brief error note — form still works, WhatsApp still opens
+      if (errorEl) {
+        errorEl.textContent = 'Email delivery failed — but we\'re opening WhatsApp so you can still reach us.';
+        errorEl.hidden = false;
+      }
     }
 
     /* Always open WhatsApp — primary contact channel */
@@ -669,14 +674,15 @@ function setupContactPage() {
 
 /* ── EmailJS sender ──────────────────────────────────────────────── */
 async function sendViaEmailJS({ name, email, phone, course, message }) {
-  // If Public Key hasn't been filled in yet, skip silently
-  if (EMAILJS_PUBLIC_KEY === 'YOUR_PUBLIC_KEY') {
-    console.warn('EmailJS: Public Key not set — skipping email send.');
+  // Guard: emailjs SDK must be loaded (only present on the contact page)
+  if (typeof emailjs === 'undefined') {
+    console.warn('EmailJS SDK not loaded on this page.');
     return false;
   }
 
   try {
-    // Template variables must match exactly: {{name}} {{email}} {{contact}} {{course}} {{message}}
+    // v4 API: init() is called in the page <head>, send() takes 3 args only
+    // Template variables: {{name}} {{email}} {{contact}} {{course}} {{message}}
     const response = await emailjs.send(
       EMAILJS_SERVICE_ID,
       EMAILJS_TEMPLATE_ID,
@@ -686,12 +692,11 @@ async function sendViaEmailJS({ name, email, phone, course, message }) {
         contact: phone,
         course:  course,
         message: message || '—'
-      },
-      EMAILJS_PUBLIC_KEY
+      }
     );
     return response.status === 200;
   } catch (err) {
-    console.error('EmailJS error:', err);
+    console.error('EmailJS error:', err.text || err);
     return false;
   }
 }

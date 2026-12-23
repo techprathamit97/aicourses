@@ -14,25 +14,18 @@ RewriteCond %{HTTPS} off
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
 
 # ── 2. Canonical domain: non-www → www ──────────────────────────────
-#  Google chose www.aicourses.cloud as canonical, so we enforce www.
+#  Single clean rule — catches aicourses.cloud and any subdomain typo.
+#  Skips if already www so no redirect loop.
 RewriteCond %{HTTP_HOST} !^www\. [NC]
+RewriteCond %{HTTP_HOST} !^$
 RewriteRule ^ https://www.%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
 
-# ── 3. Remove trailing slash from non-directory URLs ─────────────────
-#  (keeps /contact/ and /contact both working; Apache serves index.html
-#   from the directory for URLs that already match a folder — no rule needed)
-
-# ── 4. Blog article routes ───────────────────────────────────────────
-#  /blog/<slug>/  →  /blog/index.html  (JS loads the post dynamically)
+# ── 3. Blog article routes ───────────────────────────────────────────
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^blog/[^/]+/?$ /blog/index.html [L]
 
-# ── 5. Catch-all: any other clean URL that isn't a real file/dir ──────
-#  Known routes all have their own /path/index.html directory, so Apache
-#  resolves those directly via DirectoryIndex.
-#  Unknown URLs (e.g. /course/python-for-ai) get 404.html with a 404 status.
-#  JS on 404.html has no pre-rendered content so it correctly shows "Not here."
+# ── 4. Catch-all 404 ─────────────────────────────────────────────────
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^ /404.html [L]
@@ -59,7 +52,11 @@ ErrorDocument 404 /404.html
   # Permissions policy — disable features the site doesn't use
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
 
-  # Block admin pages from being indexed (belt-and-suspenders; meta robots is in HTML too)
+  # HTTP-level canonical Link header — tells Google the canonical at network level
+  # (fastest canonicalisation signal, before HTML is even parsed)
+  Header always set Link "<https://www.aicourses.cloud%{REQUEST_URI}e>; rel=\"canonical\""
+
+  # Block admin pages from being indexed
   <FilesMatch "^(admin)">
     Header always set X-Robots-Tag "noindex, nofollow"
   </FilesMatch>
